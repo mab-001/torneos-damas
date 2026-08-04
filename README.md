@@ -49,6 +49,32 @@ Luego abrir:
 http://localhost:5173
 ```
 
+## Ver desde el celular
+
+Para probar la app en el celular, la computadora y el telefono tienen que estar conectados a la misma red Wi-Fi.
+
+1. Iniciar el servidor en la computadora:
+
+```bash
+npm.cmd run dev
+```
+
+2. Buscar en la salida del servidor una linea como:
+
+```text
+En la misma red Wi-Fi: http://192.168.1.37:5173
+```
+
+3. Abrir esa direccion desde el navegador del celular.
+
+En esta computadora, la IP Wi-Fi detectada es `192.168.1.37`, por lo que la URL probable es:
+
+```text
+http://192.168.1.37:5173
+```
+
+Si no carga desde el celular, Windows Firewall puede estar bloqueando conexiones entrantes a Node.js. En ese caso hay que permitir Node.js en redes privadas.
+
 ## Estructura
 
 ```text

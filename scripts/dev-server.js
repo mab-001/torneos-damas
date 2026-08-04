@@ -1,5 +1,6 @@
 import { createServer } from "node:http";
 import { readFile } from "node:fs/promises";
+import { networkInterfaces } from "node:os";
 import { extname, join, normalize } from "node:path";
 
 const root = process.cwd();
@@ -43,4 +44,15 @@ const server = createServer(async (request, response) => {
 
 server.listen(port, () => {
   console.log(`Torneos Damas disponible en http://localhost:${port}`);
+
+  for (const address of getLanAddresses()) {
+    console.log(`En la misma red Wi-Fi: http://${address}:${port}`);
+  }
 });
+
+function getLanAddresses() {
+  return Object.values(networkInterfaces())
+    .flat()
+    .filter((address) => address && address.family === "IPv4" && !address.internal)
+    .map((address) => address.address);
+}

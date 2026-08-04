@@ -45,7 +45,7 @@ function renderShell(tournament) {
           <img src="./assets/comision-femenina-fslt.webp" alt="Comision Femenina FSLT" />
           <div>
             <strong>Torneos Damas</strong>
-            <span>San Luis Tennis</span>
+            <span>San Luis Tenis</span>
           </div>
         </div>
 

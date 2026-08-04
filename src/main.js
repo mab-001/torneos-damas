@@ -42,7 +42,7 @@ function renderShell(tournament) {
     <div class="app-shell">
       <aside class="sidebar">
         <div class="brand">
-          <img src="./assets/comision-femenina-fslt.png" alt="Comision Femenina FSLT" />
+          <img src="./assets/comision-femenina-fslt.webp" alt="Comision Femenina FSLT" />
           <div>
             <strong>Torneos Damas</strong>
             <span>San Luis Tennis</span>

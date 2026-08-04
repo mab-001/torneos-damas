@@ -1,0 +1,20 @@
+{
+  "name": "torneos-damas",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Gestor local de torneos femeninos de tenis con categorias, zonas y playoffs.",
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/dev-server.js",
+    "check": "node --check src/main.js && node --check src/domain/tournament.js && node --check src/domain/scheduling.js && node --check src/domain/standings.js && node --check src/storage/localStore.js"
+  },
+  "keywords": [
+    "tenis",
+    "torneos",
+    "brackets",
+    "zonas",
+    "playoff"
+  ],
+  "author": "mab-001",
+  "license": "MIT"
+}

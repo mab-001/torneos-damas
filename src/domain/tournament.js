@@ -165,7 +165,7 @@ export function upsertTournament(state, tournament) {
 
 export function createDemoTournament() {
   let tournament = createTournament({
-    name: "Apertura Damas San Luis",
+    name: "Torneo",
     venue: "FSLT",
     startsAt: todayInputValue(),
     modality: "doubles"

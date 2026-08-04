@@ -42,7 +42,7 @@ const server = createServer(async (request, response) => {
   }
 });
 
-server.listen(port, () => {
+server.listen(port, "0.0.0.0", () => {
   console.log(`Torneos Damas disponible en http://localhost:${port}`);
 
   for (const address of getLanAddresses()) {

@@ -2,6 +2,12 @@
 
 Todas las versiones importantes del proyecto se documentan en este archivo.
 
+## [0.2.5] - 2026-08-05
+
+- La configuracion de zonas ahora usa cantidad de zonas, no tamano de zona.
+- Se permite crear hasta una zona por inscripta dentro de la categoria.
+- Se corrige la confusion que generaba ver solo "Zona 1" cuando habia 4 inscriptas y tamano 4.
+
 ## [0.2.4] - 2026-08-05
 
 - Gestion visual de zonas con resumen de zonas, inscriptas y partidos.

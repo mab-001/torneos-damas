@@ -4,23 +4,25 @@ import { findEntry, formatEntry } from "../utils/format";
 interface GroupsViewProps {
   category: CategoryState;
   onBuildGroups: () => void;
+  onGroupCountChange: (value: number) => void;
   onMoveEntry: (entryId: string, targetGroupId: string) => void;
   onRenameGroup: (groupId: string, name: string) => void;
-  onTargetGroupSizeChange: (value: number) => void;
 }
 
 export function GroupsView({
   category,
   onBuildGroups,
+  onGroupCountChange,
   onMoveEntry,
-  onRenameGroup,
-  onTargetGroupSizeChange
+  onRenameGroup
 }: GroupsViewProps) {
   const hasDraw = !!category.groups.length;
   const hasPlayedMatches = category.matches.some((match) => match.status !== "pending" || match.score || match.winnerId);
   const unassignedEntries = category.entries.filter(
     (entry) => !category.groups.some((group) => group.entryIds.includes(entry.id))
   );
+  const maxGroupCount = Math.max(1, category.entries.length);
+  const groupCount = Math.min(category.config.groupCount || 2, maxGroupCount);
 
   function handleBuildGroups() {
     if (
@@ -53,13 +55,13 @@ export function GroupsView({
         </div>
         <div className="actions">
           <label className="inline-field">
-            Tamano
+            Cantidad de zonas
             <input
-              max="6"
-              min="3"
+              max={maxGroupCount}
+              min="1"
               type="number"
-              value={category.config.targetGroupSize}
-              onChange={(event) => onTargetGroupSizeChange(Number(event.currentTarget.value))}
+              value={groupCount}
+              onChange={(event) => onGroupCountChange(Number(event.currentTarget.value))}
             />
           </label>
           <button disabled={!category.entries.length} type="button" onClick={handleBuildGroups}>

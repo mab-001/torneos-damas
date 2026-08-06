@@ -28,10 +28,11 @@ export function createTournament({ name, venue, startsAt, modality }: Tournament
       groups: [],
       matches: [],
       playoff: null,
-      config: {
-        targetGroupSize: 4,
-        qualifiersPerGroup: 2
-      }
+          config: {
+            groupCount: 2,
+            targetGroupSize: 4,
+            qualifiersPerGroup: 2
+          }
     };
 
     return state;
@@ -129,7 +130,7 @@ export function setActiveCategory(tournament: Tournament, categoryId: CategoryId
 
 export function buildGroups(tournament: Tournament, categoryId: CategoryId): Tournament {
   const category = getCategory(tournament, categoryId);
-  const groups = distributeIntoGroups(category.entries, category.config.targetGroupSize);
+  const groups = distributeIntoGroups(category.entries, category.config.groupCount);
 
   return updateCategory(tournament, categoryId, {
     ...category,

@@ -111,8 +111,8 @@ export function App() {
     commitTournament(buildGroups(activeTournament, activeTournament.activeCategoryId));
   }
 
-  function handleGroupConfigChange(targetGroupSize: number) {
-    commitTournament(updateCategoryConfig(activeTournament, activeTournament.activeCategoryId, { targetGroupSize }));
+  function handleGroupCountChange(groupCount: number) {
+    commitTournament(updateCategoryConfig(activeTournament, activeTournament.activeCategoryId, { groupCount }));
   }
 
   function handleRenameGroup(groupId: string, name: string) {
@@ -215,9 +215,9 @@ export function App() {
             <GroupsView
               category={activeCategory}
               onBuildGroups={handleBuildGroups}
+              onGroupCountChange={handleGroupCountChange}
               onMoveEntry={handleMoveGroupEntry}
               onRenameGroup={handleRenameGroup}
-              onTargetGroupSizeChange={handleGroupConfigChange}
             />
           )}
           {activeSectionId === "matches" && (

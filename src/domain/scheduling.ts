@@ -39,11 +39,11 @@ export function createRoundRobin(participantIds: string[]): RoundRobinMatch[][] 
   return rounds;
 }
 
-export function distributeIntoGroups(entries: Entry[], targetGroupSize = 4) {
+export function distributeIntoGroups(entries: Entry[], groupCount = 2) {
   if (!entries.length) return [];
 
-  const groupCount = Math.max(1, Math.ceil(entries.length / targetGroupSize));
-  const groups = Array.from({ length: groupCount }, (_, index) => ({
+  const safeGroupCount = Math.max(1, Math.min(groupCount, entries.length));
+  const groups = Array.from({ length: safeGroupCount }, (_, index) => ({
     id: `Z${index + 1}`,
     name: `Zona ${index + 1}`,
     entryIds: [] as string[]
@@ -57,9 +57,9 @@ export function distributeIntoGroups(entries: Entry[], targetGroupSize = 4) {
   });
 
   orderedEntries.forEach((entry, index) => {
-    const cycle = Math.floor(index / groupCount);
-    const offset = index % groupCount;
-    const groupIndex = cycle % 2 === 0 ? offset : groupCount - 1 - offset;
+    const cycle = Math.floor(index / safeGroupCount);
+    const offset = index % safeGroupCount;
+    const groupIndex = cycle % 2 === 0 ? offset : safeGroupCount - 1 - offset;
     groups[groupIndex].entryIds.push(entry.id);
   });
 

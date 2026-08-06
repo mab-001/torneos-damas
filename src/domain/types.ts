@@ -42,6 +42,7 @@ export interface CategoryState {
   matches: Match[];
   playoff: Playoff | null;
   config: {
+    groupCount: number;
     targetGroupSize: number;
     qualifiersPerGroup: number;
   };

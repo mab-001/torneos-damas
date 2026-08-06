@@ -1,0 +1,20 @@
+# Changelog
+
+Todas las versiones importantes del proyecto se documentan en este archivo.
+
+## [0.2.0] - En desarrollo
+
+- Pendiente: navegacion por secciones y menu mobile.
+
+## [0.1.0] - 2026-08-05
+
+- Primera version funcional del gestor.
+- Categorias fijas: Damas A, Damas B, Damas C y Promocional.
+- Modalidad singles o dobles.
+- Carga de jugadoras o parejas por categoria.
+- Generacion automatica de zonas.
+- Fixture todos contra todos dentro de cada zona.
+- Carga de resultados normales, WO y retiro.
+- Tablas automaticas por zona.
+- Primera version de playoff.
+- Servidor local compatible con pruebas desde celular en la misma red.

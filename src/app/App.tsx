@@ -63,6 +63,7 @@ export function App() {
   const activeTournament = tournament;
   const activeCategory = category;
   const activeNavItem = NAV_ITEMS.find((item) => item.id === activeSectionId) || NAV_ITEMS[0];
+  const isCategorySection = activeSectionId !== "tournament";
 
   function commitTournament(nextTournament: Tournament) {
     setState((currentState) => {
@@ -171,12 +172,20 @@ export function App() {
 
           <div className="status-strip">
             <span>{activeTournament.modality === "doubles" ? "Dobles" : "Singles"}</span>
-            <span>{activeCategory.entries.length} inscriptas</span>
-            <span>{activeCategory.groups.length} zonas</span>
+            {isCategorySection ? (
+              <>
+                <span>{activeCategory.entries.length} inscriptas</span>
+                <span>{activeCategory.groups.length} zonas</span>
+              </>
+            ) : (
+              <span>{CATEGORIES.length} categorias</span>
+            )}
           </div>
         </header>
 
-        <CategoryTabs activeCategoryId={activeTournament.activeCategoryId} onSelectCategory={selectCategory} />
+        {isCategorySection && (
+          <CategoryTabs activeCategoryId={activeTournament.activeCategoryId} onSelectCategory={selectCategory} />
+        )}
 
         <section className="section-stage">
           {activeSectionId === "tournament" && (

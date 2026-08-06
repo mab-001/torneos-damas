@@ -2,6 +2,11 @@
 
 Todas las versiones importantes del proyecto se documentan en este archivo.
 
+## [0.2.3] - 2026-08-05
+
+- Las categorias solo aparecen en secciones que trabajan por categoria.
+- La seccion Torneo queda enfocada en datos generales del torneo.
+
 ## [0.2.2] - 2026-08-05
 
 - Buscador en la vista de inscriptas.

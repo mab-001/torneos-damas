@@ -17,7 +17,8 @@ La app esta pensada para una organizadora/admin: carga inscriptas o parejas, arm
 - Torneos guardados en el navegador con `localStorage`.
 - Modalidad singles o dobles.
 - Categorias independientes, sin mezclar jugadoras entre categorias.
-- Carga de jugadoras/parejas con telefono opcional y seed.
+- Carga y edicion de jugadoras/parejas con telefono opcional y seed.
+- Busqueda de inscriptas y validacion de duplicados por categoria.
 - Generacion automatica de zonas.
 - Fixture todos contra todos dentro de cada zona.
 - Carga de resultados normales, WO y retiro.

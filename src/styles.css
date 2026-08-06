@@ -71,6 +71,12 @@ button.ghost.active {
   border: 1px solid var(--line);
   background: var(--surface-muted);
   color: var(--ink);
+  display: grid;
+  place-items: center;
+}
+
+.icon-button.danger {
+  color: var(--accent-strong);
 }
 
 .app-icon {
@@ -390,6 +396,59 @@ h3 {
   gap: 10px;
 }
 
+.form-actions,
+.entry-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.form-actions {
+  flex-wrap: wrap;
+}
+
+.form-error,
+.form-note {
+  border-radius: 8px;
+  padding: 9px 10px;
+  font-size: 0.84rem;
+  font-weight: 750;
+}
+
+.form-error {
+  border: 1px solid rgb(159 36 64 / 28%);
+  background: rgb(191 57 88 / 8%);
+  color: var(--accent-strong);
+}
+
+.form-note {
+  border: 1px solid rgb(47 111 115 / 24%);
+  background: rgb(47 111 115 / 8%);
+  color: var(--teal);
+}
+
+.search-field {
+  margin-top: 4px;
+}
+
+.search-field span {
+  position: relative;
+  display: block;
+}
+
+.search-field .app-icon {
+  position: absolute;
+  top: 50%;
+  left: 12px;
+  color: var(--muted);
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.search-field input {
+  padding-left: 40px;
+}
+
 .entry-card {
   display: flex;
   align-items: center;
@@ -399,6 +458,14 @@ h3 {
   border-radius: 8px;
   background: var(--surface);
   padding: 10px;
+}
+
+.compact-list {
+  gap: 8px;
+}
+
+.compact-list .entry-card {
+  padding: 8px 10px;
 }
 
 .entry-card span {
@@ -606,6 +673,23 @@ th {
   .form-row {
     flex-direction: column;
     align-items: stretch;
+  }
+
+  .form-actions,
+  .entry-actions {
+    align-items: stretch;
+  }
+
+  .form-actions {
+    flex-direction: column;
+  }
+
+  .entry-actions {
+    flex: 0 0 auto;
+  }
+
+  .form-actions button {
+    width: 100%;
   }
 
   .tournament-form {

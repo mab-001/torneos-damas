@@ -63,7 +63,37 @@ export function addEntry(tournament: Tournament, categoryId: CategoryId, payload
 
   return updateCategory(tournament, categoryId, {
     ...category,
-    entries: [...category.entries, entry]
+    entries: [...category.entries, entry],
+    groups: [],
+    matches: [],
+    playoff: null
+  });
+}
+
+export function updateEntry(
+  tournament: Tournament,
+  categoryId: CategoryId,
+  entryId: string,
+  payload: EntryPayload
+): Tournament {
+  const category = getCategory(tournament, categoryId);
+
+  return updateCategory(tournament, categoryId, {
+    ...category,
+    entries: category.entries.map((entry) =>
+      entry.id === entryId
+        ? {
+            ...entry,
+            playerOne: payload.playerOne.trim(),
+            playerTwo: tournament.modality === "doubles" ? payload.playerTwo.trim() : "",
+            phone: payload.phone.trim(),
+            seed: payload.seed ? Number(payload.seed) : null
+          }
+        : entry
+    ),
+    groups: [],
+    matches: [],
+    playoff: null
   });
 }
 

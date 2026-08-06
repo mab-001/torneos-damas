@@ -2,6 +2,14 @@
 
 Todas las versiones importantes del proyecto se documentan en este archivo.
 
+## [0.2.2] - 2026-08-05
+
+- Buscador en la vista de inscriptas.
+- Edicion de jugadoras o parejas ya cargadas.
+- Validacion para evitar inscriptas duplicadas dentro de la categoria.
+- Lista de inscriptas mas compacta con acciones por icono.
+- Reinicio automatico de zonas, partidos y playoff cuando cambia la nomina.
+
 ## [0.2.1] - 2026-08-05
 
 - Mejora visual de la navegacion lateral con iconos por seccion.

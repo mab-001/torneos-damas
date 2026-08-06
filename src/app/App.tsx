@@ -15,6 +15,7 @@ import {
   removeEntry,
   setActiveCategory,
   updateCategoryConfig,
+  updateEntry,
   updateGroupMatch,
   updatePlayoffMatch,
   upsertTournament
@@ -97,6 +98,10 @@ export function App() {
 
   function handleRemoveEntry(entryId: string) {
     commitTournament(removeEntry(activeTournament, activeTournament.activeCategoryId, entryId));
+  }
+
+  function handleUpdateEntry(entryId: string, payload: EntryPayload) {
+    commitTournament(updateEntry(activeTournament, activeTournament.activeCategoryId, entryId, payload));
   }
 
   function handleBuildGroups() {
@@ -184,6 +189,7 @@ export function App() {
               modality={activeTournament.modality}
               onAddEntry={handleAddEntry}
               onRemoveEntry={handleRemoveEntry}
+              onUpdateEntry={handleUpdateEntry}
             />
           )}
           {activeSectionId === "groups" && (

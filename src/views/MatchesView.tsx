@@ -1,5 +1,7 @@
+import { useMemo, useState } from "react";
 import { MatchEditor } from "../components/MatchEditor";
-import type { CategoryState, MatchPatch } from "../domain/types";
+import { MATCH_STATUSES } from "../domain/constants";
+import type { CategoryState, MatchPatch, MatchStatus } from "../domain/types";
 import { groupBy } from "../utils/format";
 
 interface MatchesViewProps {
@@ -8,6 +10,25 @@ interface MatchesViewProps {
 }
 
 export function MatchesView({ category, onSaveMatch }: MatchesViewProps) {
+  const [selectedGroupId, setSelectedGroupId] = useState("all");
+  const [selectedStatus, setSelectedStatus] = useState<MatchStatus | "all">("all");
+  const filteredGroups = useMemo(
+    () =>
+      category.groups
+        .map((group) => ({
+          group,
+          matches: category.matches.filter(
+            (match) =>
+              match.groupId === group.id &&
+              (selectedGroupId === "all" || match.groupId === selectedGroupId) &&
+              (selectedStatus === "all" || match.status === selectedStatus)
+          )
+        }))
+        .filter(({ matches }) => matches.length),
+    [category.groups, category.matches, selectedGroupId, selectedStatus]
+  );
+  const playedCount = category.matches.filter((match) => match.status !== "pending").length;
+
   if (!category.groups.length) {
     return (
       <article className="panel feature-panel">
@@ -29,17 +50,48 @@ export function MatchesView({ category, onSaveMatch }: MatchesViewProps) {
           <span className="eyebrow">Calendario</span>
           <h2>Partidos</h2>
         </div>
+        <div className="match-summary">
+          <span>{category.matches.length} partidos</span>
+          <span>{playedCount} cargados</span>
+          <span>{category.matches.length - playedCount} pendientes</span>
+        </div>
       </div>
 
+      <div className="match-filters">
+        <label>
+          Zona
+          <select value={selectedGroupId} onChange={(event) => setSelectedGroupId(event.target.value)}>
+            <option value="all">Todas las zonas</option>
+            {category.groups.map((group) => (
+              <option key={group.id} value={group.id}>
+                {group.name}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label>
+          Estado
+          <select value={selectedStatus} onChange={(event) => setSelectedStatus(event.target.value as MatchStatus | "all")}>
+            <option value="all">Todos los estados</option>
+            {MATCH_STATUSES.map((status) => (
+              <option key={status.id} value={status.id}>
+                {status.label}
+              </option>
+            ))}
+          </select>
+        </label>
+      </div>
+
+      {!filteredGroups.length && <div className="empty-state">No hay partidos para esos filtros.</div>}
+
       <div className="zones">
-        {category.groups.map((group) => {
-          const matches = category.matches.filter((match) => match.groupId === group.id);
+        {filteredGroups.map(({ group, matches }) => {
           const byRound = groupBy(matches, (match) => match.round);
 
           return (
             <div className="zone-block" key={group.id}>
               <h3>{group.name}</h3>
-              {Object.entries(byRound).map(([round, roundMatches]) => (
+              {Object.entries(byRound).sort(([a], [b]) => Number(a) - Number(b)).map(([round, roundMatches]) => (
                 <div className="round-list" key={round}>
                   <span className="round-label">Fecha {round}</span>
                   {roundMatches.map((match) => (

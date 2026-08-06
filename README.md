@@ -22,7 +22,7 @@ La app esta pensada para una organizadora/admin: carga inscriptas o parejas, arm
 - Generacion automatica por cantidad de zonas y ajuste manual de su composicion.
 - Edicion del nombre de cada zona.
 - Fixture todos contra todos dentro de cada zona.
-- Carga de resultados normales, WO y retiro.
+- Carga de resultados normales, WO y retiro con filtros por zona y estado.
 - Tabla por zona con partidos jugados, ganados, perdidos, diferencia de sets y games.
 - Generacion inicial de playoff segun clasificadas por zona.
 

@@ -1,6 +1,8 @@
 import type { FormEvent } from "react";
+import { useEffect, useState } from "react";
+import { AppIcon } from "./AppIcon";
 import { MATCH_STATUSES } from "../domain/constants";
-import type { CategoryState, Match, MatchPatch } from "../domain/types";
+import type { CategoryState, Match, MatchPatch, MatchStatus } from "../domain/types";
 import { findEntry, formatSlot } from "../utils/format";
 
 interface MatchEditorProps {
@@ -16,15 +18,46 @@ export function MatchEditor({ category, match, scope, onSaveMatch }: MatchEditor
   const aLabel = formatSlot(a, scope, match);
   const bLabel = formatSlot(b, scope, match);
   const canEdit = Boolean(match.aId && match.bId);
+  const [score, setScore] = useState(match.score);
+  const [status, setStatus] = useState<MatchStatus>(match.status);
+  const [winnerId, setWinnerId] = useState(match.winnerId || "");
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    setScore(match.score);
+    setStatus(match.status);
+    setWinnerId(match.winnerId || "");
+    setError("");
+  }, [match.id, match.score, match.status, match.winnerId]);
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const formData = new FormData(event.currentTarget);
+
+    if (status !== "pending" && !winnerId) {
+      setError("Elegi una ganadora para guardar el partido.");
+      return;
+    }
+
     onSaveMatch(match.id, {
-      score: String(formData.get("score") || "").trim(),
-      status: String(formData.get("status") || "pending") as MatchPatch["status"],
-      winnerId: String(formData.get("winnerId") || "") || null
+      score: status === "pending" ? "" : normalizeScore(score, status),
+      status,
+      winnerId: status === "pending" ? null : winnerId || null
     });
+    setError("");
+  }
+
+  function handleStatusChange(nextStatus: MatchStatus) {
+    setStatus(nextStatus);
+    setError("");
+
+    if (nextStatus === "pending") {
+      setScore("");
+      setWinnerId("");
+    }
+
+    if (nextStatus === "wo" && !score.trim()) {
+      setScore("WO");
+    }
   }
 
   return (
@@ -37,13 +70,14 @@ export function MatchEditor({ category, match, scope, onSaveMatch }: MatchEditor
 
       <input
         className="score-input"
-        defaultValue={match.score}
         disabled={!canEdit}
         name="score"
-        placeholder="6-4 6-3"
+        placeholder={status === "wo" ? "WO" : "6-4 6-3"}
+        value={score}
+        onChange={(event) => setScore(event.target.value)}
       />
 
-      <select defaultValue={match.status} disabled={!canEdit} name="status">
+      <select disabled={!canEdit} name="status" value={status} onChange={(event) => handleStatusChange(event.target.value as MatchStatus)}>
         {MATCH_STATUSES.map((status) => (
           <option key={status.id} value={status.id}>
             {status.label}
@@ -51,15 +85,26 @@ export function MatchEditor({ category, match, scope, onSaveMatch }: MatchEditor
         ))}
       </select>
 
-      <select defaultValue={match.winnerId || ""} disabled={!canEdit} name="winnerId">
+      <select disabled={!canEdit || status === "pending"} name="winnerId" value={winnerId} onChange={(event) => setWinnerId(event.target.value)}>
         <option value="">Ganadora</option>
         {match.aId && <option value={match.aId}>{aLabel}</option>}
         {match.bId && <option value={match.bId}>{bLabel}</option>}
       </select>
 
-      <button className="secondary" disabled={!canEdit} type="submit">
-        Guardar
-      </button>
+      <div className="match-actions">
+        <button className="secondary action-with-icon" disabled={!canEdit} type="submit">
+          <AppIcon name="check" />
+          <span>Guardar</span>
+        </button>
+        {error && <span className="field-error">{error}</span>}
+      </div>
     </form>
   );
+}
+
+function normalizeScore(score: string, status: MatchStatus) {
+  const cleanScore = score.trim();
+  if (status === "wo") return cleanScore || "WO";
+  if (status === "retired") return cleanScore || "Retiro";
+  return cleanScore;
 }

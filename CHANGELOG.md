@@ -2,6 +2,14 @@
 
 Todas las versiones importantes del proyecto se documentan en este archivo.
 
+## [0.2.8] - 2026-08-06
+
+- Filtros de partidos por zona y estado.
+- Resumen de partidos cargados y pendientes.
+- Validacion para no guardar partidos jugados, WO o retiro sin ganadora.
+- Limpieza automatica de resultado y ganadora cuando un partido vuelve a pendiente.
+- Mejoras visuales del formulario de carga de partidos.
+
 ## [0.2.7] - 2026-08-05
 
 - Alineacion del contador de inscriptas en el encabezado de cada zona.

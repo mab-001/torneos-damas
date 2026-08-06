@@ -545,7 +545,8 @@ h3 {
   flex-wrap: wrap;
 }
 
-.zone-summary span {
+.zone-summary span,
+.match-summary span {
   border: 1px solid var(--line);
   border-radius: 8px;
   background: var(--surface);
@@ -553,6 +554,19 @@ h3 {
   color: var(--muted);
   font-size: 0.84rem;
   font-weight: 800;
+}
+
+.match-summary {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.match-filters {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(180px, 260px));
+  gap: 10px;
 }
 
 .zone-entry-list {
@@ -585,7 +599,7 @@ h3 {
 
 .match {
   display: grid;
-  grid-template-columns: minmax(180px, 1.4fr) minmax(95px, 0.55fr) minmax(110px, 0.55fr) minmax(150px, 0.8fr) auto;
+  grid-template-columns: minmax(180px, 1.35fr) minmax(95px, 0.55fr) minmax(120px, 0.6fr) minmax(150px, 0.8fr) minmax(120px, 0.7fr);
   gap: 8px;
   align-items: center;
   border: 1px solid var(--line);
@@ -612,6 +626,18 @@ h3 {
 .winner {
   color: var(--teal);
   font-weight: 900;
+}
+
+.match-actions {
+  display: grid;
+  gap: 6px;
+}
+
+.field-error {
+  color: var(--accent-strong);
+  font-size: 0.76rem;
+  font-weight: 800;
+  line-height: 1.2;
 }
 
 table {
@@ -719,8 +745,13 @@ th {
   }
 
   .zone-entry,
-  .match {
+  .match,
+  .match-filters {
     grid-template-columns: 1fr;
+  }
+
+  .match-summary {
+    justify-content: flex-start;
   }
 
   .zone-heading,

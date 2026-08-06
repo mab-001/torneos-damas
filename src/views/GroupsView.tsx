@@ -4,10 +4,46 @@ import { findEntry, formatEntry } from "../utils/format";
 interface GroupsViewProps {
   category: CategoryState;
   onBuildGroups: () => void;
+  onMoveEntry: (entryId: string, targetGroupId: string) => void;
+  onRenameGroup: (groupId: string, name: string) => void;
   onTargetGroupSizeChange: (value: number) => void;
 }
 
-export function GroupsView({ category, onBuildGroups, onTargetGroupSizeChange }: GroupsViewProps) {
+export function GroupsView({
+  category,
+  onBuildGroups,
+  onMoveEntry,
+  onRenameGroup,
+  onTargetGroupSizeChange
+}: GroupsViewProps) {
+  const hasDraw = !!category.groups.length;
+  const hasPlayedMatches = category.matches.some((match) => match.status !== "pending" || match.score || match.winnerId);
+  const unassignedEntries = category.entries.filter(
+    (entry) => !category.groups.some((group) => group.entryIds.includes(entry.id))
+  );
+
+  function handleBuildGroups() {
+    if (
+      (hasDraw || hasPlayedMatches) &&
+      !window.confirm("Crear zonas de nuevo reinicia zonas, partidos y playoff de esta categoria. Continuar?")
+    ) {
+      return;
+    }
+
+    onBuildGroups();
+  }
+
+  function handleMoveEntry(entryId: string, targetGroupId: string) {
+    if (
+      hasPlayedMatches &&
+      !window.confirm("Mover una inscripta reinicia partidos y playoff de esta categoria. Continuar?")
+    ) {
+      return;
+    }
+
+    onMoveEntry(entryId, targetGroupId);
+  }
+
   return (
     <article className="panel feature-panel">
       <div className="section-title">
@@ -17,7 +53,7 @@ export function GroupsView({ category, onBuildGroups, onTargetGroupSizeChange }:
         </div>
         <div className="actions">
           <label className="inline-field">
-            Zona
+            Tamano
             <input
               max="6"
               min="3"
@@ -26,29 +62,91 @@ export function GroupsView({ category, onBuildGroups, onTargetGroupSizeChange }:
               onChange={(event) => onTargetGroupSizeChange(Number(event.currentTarget.value))}
             />
           </label>
-          <button type="button" onClick={onBuildGroups}>
-            Crear zonas
+          <button disabled={!category.entries.length} type="button" onClick={handleBuildGroups}>
+            {hasDraw ? "Regenerar zonas" : "Crear zonas"}
           </button>
         </div>
       </div>
 
       {!category.groups.length && (
-        <div className="empty-state">Carga inscriptas y crea las zonas. La app arma el todos contra todos.</div>
+        <div className="empty-state">
+          Carga inscriptas y crea las zonas. La app arma el todos contra todos automaticamente.
+        </div>
       )}
 
       {!!category.groups.length && (
-        <div className="zones">
+        <>
+          <div className="zone-summary">
+            <span>{category.groups.length} zonas</span>
+            <span>{category.entries.length} inscriptas</span>
+            <span>{category.matches.length} partidos</span>
+          </div>
+
+          {hasPlayedMatches && (
+            <p className="form-note">Mover inscriptas entre zonas reinicia partidos cargados y playoff.</p>
+          )}
+
+          <div className="zones">
           {category.groups.map((group) => (
             <div className="zone-block" key={group.id}>
-              <h3>{group.name}</h3>
-              <ol>
+              <div className="zone-heading">
+                <label>
+                  Nombre de zona
+                  <input value={group.name} onChange={(event) => onRenameGroup(group.id, event.target.value)} />
+                </label>
+                <span className="badge">{group.entryIds.length} inscriptas</span>
+              </div>
+
+              <div className="zone-entry-list">
                 {group.entryIds.map((entryId) => (
-                  <li key={entryId}>{formatEntry(findEntry(category, entryId))}</li>
+                  <div className="zone-entry" key={entryId}>
+                    <strong>{formatEntry(findEntry(category, entryId))}</strong>
+                    <label>
+                      Mover a
+                      <select value={group.id} onChange={(event) => handleMoveEntry(entryId, event.target.value)}>
+                        {category.groups.map((targetGroup) => (
+                          <option key={targetGroup.id} value={targetGroup.id}>
+                            {targetGroup.name}
+                          </option>
+                        ))}
+                      </select>
+                    </label>
+                  </div>
                 ))}
-              </ol>
+              </div>
             </div>
           ))}
-        </div>
+          </div>
+
+          {!!unassignedEntries.length && (
+            <div className="zone-block">
+              <div className="zone-heading">
+                <h3>Sin zona</h3>
+                <span className="badge">{unassignedEntries.length} inscriptas</span>
+              </div>
+              <div className="zone-entry-list">
+                {unassignedEntries.map((entry) => (
+                  <div className="zone-entry" key={entry.id}>
+                    <strong>{formatEntry(entry)}</strong>
+                    <label>
+                      Mover a
+                      <select defaultValue="" onChange={(event) => handleMoveEntry(entry.id, event.target.value)}>
+                        <option disabled value="">
+                          Elegir zona
+                        </option>
+                        {category.groups.map((targetGroup) => (
+                          <option key={targetGroup.id} value={targetGroup.id}>
+                            {targetGroup.name}
+                          </option>
+                        ))}
+                      </select>
+                    </label>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+        </>
       )}
     </article>
   );

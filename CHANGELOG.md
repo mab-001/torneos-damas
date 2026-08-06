@@ -2,6 +2,14 @@
 
 Todas las versiones importantes del proyecto se documentan en este archivo.
 
+## [0.2.4] - 2026-08-05
+
+- Gestion visual de zonas con resumen de zonas, inscriptas y partidos.
+- Edicion del nombre de cada zona.
+- Movimiento manual de inscriptas entre zonas.
+- Regeneracion de partidos al modificar la composicion de zonas.
+- Avisos antes de reiniciar zonas, partidos o playoff cuando ya hay datos generados.
+
 ## [0.2.3] - 2026-08-05
 
 - Las categorias solo aparecen en secciones que trabajan por categoria.

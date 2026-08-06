@@ -12,7 +12,9 @@ import {
   createNewTournament,
   generatePlayoff,
   getActiveTournament,
+  moveEntryToGroup,
   removeEntry,
+  renameGroup,
   setActiveCategory,
   updateCategoryConfig,
   updateEntry,
@@ -113,6 +115,14 @@ export function App() {
     commitTournament(updateCategoryConfig(activeTournament, activeTournament.activeCategoryId, { targetGroupSize }));
   }
 
+  function handleRenameGroup(groupId: string, name: string) {
+    commitTournament(renameGroup(activeTournament, activeTournament.activeCategoryId, groupId, name));
+  }
+
+  function handleMoveGroupEntry(entryId: string, targetGroupId: string) {
+    commitTournament(moveEntryToGroup(activeTournament, activeTournament.activeCategoryId, entryId, targetGroupId));
+  }
+
   function handleQualifiersChange(qualifiersPerGroup: number) {
     commitTournament(updateCategoryConfig(activeTournament, activeTournament.activeCategoryId, { qualifiersPerGroup }));
   }
@@ -205,6 +215,8 @@ export function App() {
             <GroupsView
               category={activeCategory}
               onBuildGroups={handleBuildGroups}
+              onMoveEntry={handleMoveGroupEntry}
+              onRenameGroup={handleRenameGroup}
               onTargetGroupSizeChange={handleGroupConfigChange}
             />
           )}

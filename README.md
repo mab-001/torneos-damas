@@ -19,7 +19,8 @@ La app esta pensada para una organizadora/admin: carga inscriptas o parejas, arm
 - Categorias independientes, sin mezclar jugadoras entre categorias.
 - Carga y edicion de jugadoras/parejas con telefono opcional y seed.
 - Busqueda de inscriptas y validacion de duplicados por categoria.
-- Generacion automatica de zonas.
+- Generacion automatica de zonas y ajuste manual de su composicion.
+- Edicion del nombre de cada zona.
 - Fixture todos contra todos dentro de cada zona.
 - Carga de resultados normales, WO y retiro.
 - Tabla por zona con partidos jugados, ganados, perdidos, diferencia de sets y games.

@@ -130,27 +130,51 @@ export function setActiveCategory(tournament: Tournament, categoryId: CategoryId
 export function buildGroups(tournament: Tournament, categoryId: CategoryId): Tournament {
   const category = getCategory(tournament, categoryId);
   const groups = distributeIntoGroups(category.entries, category.config.targetGroupSize);
-  const matches = groups.flatMap((group) =>
-    createRoundRobin(group.entryIds).flatMap((round) =>
-      round.map((match) => ({
-        id: createId(),
-        stage: "groups" as const,
-        groupId: group.id,
-        round: match.round,
-        order: match.order,
-        aId: match.aId,
-        bId: match.bId,
-        score: "",
-        status: "pending" as const,
-        winnerId: null
-      }))
-    )
-  );
 
   return updateCategory(tournament, categoryId, {
     ...category,
     groups,
-    matches,
+    matches: createGroupMatches(groups),
+    playoff: null
+  });
+}
+
+export function renameGroup(
+  tournament: Tournament,
+  categoryId: CategoryId,
+  groupId: string,
+  name: string
+): Tournament {
+  const category = getCategory(tournament, categoryId);
+  const nextName = name.trim() || category.groups.find((group) => group.id === groupId)?.name || "Zona";
+
+  return updateCategory(tournament, categoryId, {
+    ...category,
+    groups: category.groups.map((group) => (group.id === groupId ? { ...group, name: nextName } : group))
+  });
+}
+
+export function moveEntryToGroup(
+  tournament: Tournament,
+  categoryId: CategoryId,
+  entryId: string,
+  targetGroupId: string
+): Tournament {
+  const category = getCategory(tournament, categoryId);
+  const entryExists = category.entries.some((entry) => entry.id === entryId);
+  const targetExists = category.groups.some((group) => group.id === targetGroupId);
+
+  if (!entryExists || !targetExists) return tournament;
+
+  const groups = category.groups.map((group) => {
+    const entryIds = group.entryIds.filter((currentEntryId) => currentEntryId !== entryId);
+    return group.id === targetGroupId ? { ...group, entryIds: [...entryIds, entryId] } : { ...group, entryIds };
+  });
+
+  return updateCategory(tournament, categoryId, {
+    ...category,
+    groups,
+    matches: createGroupMatches(groups),
     playoff: null
   });
 }
@@ -289,6 +313,25 @@ function updateCategory(tournament: Tournament, categoryId: CategoryId, category
 
 function getCategory(tournament: Tournament, categoryId: CategoryId): CategoryState {
   return tournament.categories[categoryId];
+}
+
+function createGroupMatches(groups: CategoryState["groups"]) {
+  return groups.flatMap((group) =>
+    createRoundRobin(group.entryIds).flatMap((round) =>
+      round.map((match) => ({
+        id: createId(),
+        stage: "groups" as const,
+        groupId: group.id,
+        round: match.round,
+        order: match.order,
+        aId: match.aId,
+        bId: match.bId,
+        score: "",
+        status: "pending" as const,
+        winnerId: null
+      }))
+    )
+  );
 }
 
 function todayInputValue() {

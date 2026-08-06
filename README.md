@@ -1,8 +1,16 @@
 # Torneos Damas
 
-Gestor web local para organizar torneos femeninos de tenis por categorias fijas: **A**, **B**, **C** y **Promocional**.
+Gestor web para organizar torneos femeninos de tenis por categorias fijas: **A**, **B**, **C** y **Promocional**.
 
-La primera version esta pensada para una organizadora/admin: carga inscriptas o parejas, arma zonas, registra resultados, calcula tablas y genera una llave inicial de playoff.
+La app esta pensada para una organizadora/admin: carga inscriptas o parejas, arma zonas, registra resultados, calcula tablas y genera una llave inicial de playoff.
+
+## Stack
+
+- React
+- TypeScript
+- Vite
+- CSS con variables y layout responsive
+- `localStorage` como persistencia temporal del MVP
 
 ## Funcionalidades
 
@@ -31,13 +39,21 @@ Requisitos:
 
 - Node.js 18 o superior.
 
-Comando:
+Instalar dependencias:
+
+```bash
+npm install
+```
+
+En Windows PowerShell, si `npm` esta bloqueado por politicas de scripts, usar `npm.cmd`.
+
+Levantar la app:
 
 ```bash
 npm run dev
 ```
 
-En Windows PowerShell, si `npm` esta bloqueado por politicas de scripts, usar:
+En Windows PowerShell:
 
 ```bash
 npm.cmd run dev
@@ -62,7 +78,8 @@ npm.cmd run dev
 2. Buscar en la salida del servidor una linea como:
 
 ```text
-En la misma red Wi-Fi: http://192.168.1.37:5173
+Local:   http://localhost:5173/
+Network: http://192.168.1.37:5173/
 ```
 
 3. Abrir esa direccion desde el navegador del celular.
@@ -75,16 +92,38 @@ http://192.168.1.37:5173
 
 Si no carga desde el celular, Windows Firewall puede estar bloqueando conexiones entrantes a Node.js. En ese caso hay que permitir Node.js en redes privadas.
 
+## Publicar en GitHub Pages
+
+La app usa Vite, por lo que GitHub Pages debe publicar el resultado de build, no los archivos fuente directamente.
+
+En GitHub:
+
+1. Ir a `Settings` -> `Pages`.
+2. En `Build and deployment`, elegir `GitHub Actions`.
+3. Hacer push a `main`.
+
+El workflow `.github/workflows/deploy.yml` instala dependencias, ejecuta `npm run build` y publica `dist`.
+
+URL esperada:
+
+```text
+https://mab-001.github.io/torneos-damas/
+```
+
 ## Estructura
 
 ```text
 torneos-damas/
+  .github/workflows/      Deploy automatico a GitHub Pages
   assets/                 Logo e imagenes
-  scripts/                Servidor local de desarrollo
   src/
+    app/                  App principal y navegacion
+    components/           Componentes reutilizables
     domain/               Reglas de torneo, zonas, playoff y tablas
     storage/              Persistencia local
-    main.js               UI y eventos
+    utils/                Helpers de formato
+    views/                Vistas por seccion
+    main.tsx              Entrada React
     styles.css            Estilos de la app
   index.html
   package.json

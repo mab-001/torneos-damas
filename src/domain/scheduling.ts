@@ -1,18 +1,27 @@
-export function createRoundRobin(participantIds) {
-  const ids = [...participantIds];
+import type { Entry, Match, Playoff, Qualifier } from "./types";
+
+interface RoundRobinMatch {
+  round: number;
+  order: number;
+  aId: string;
+  bId: string;
+}
+
+export function createRoundRobin(participantIds: string[]): RoundRobinMatch[][] {
+  const ids: Array<string | null> = [...participantIds];
   if (ids.length < 2) return [];
 
   if (ids.length % 2 !== 0) {
     ids.push(null);
   }
 
-  const rounds = [];
+  const rounds: RoundRobinMatch[][] = [];
   const totalRounds = ids.length - 1;
   const matchesPerRound = ids.length / 2;
   let rotation = [...ids];
 
   for (let round = 1; round <= totalRounds; round += 1) {
-    const matches = [];
+    const matches: RoundRobinMatch[] = [];
 
     for (let index = 0; index < matchesPerRound; index += 1) {
       const aId = rotation[index];
@@ -30,14 +39,14 @@ export function createRoundRobin(participantIds) {
   return rounds;
 }
 
-export function distributeIntoGroups(entries, targetGroupSize = 4) {
+export function distributeIntoGroups(entries: Entry[], targetGroupSize = 4) {
   if (!entries.length) return [];
 
   const groupCount = Math.max(1, Math.ceil(entries.length / targetGroupSize));
   const groups = Array.from({ length: groupCount }, (_, index) => ({
     id: `Z${index + 1}`,
     name: `Zona ${index + 1}`,
-    entryIds: []
+    entryIds: [] as string[]
   }));
 
   const orderedEntries = [...entries].sort((a, b) => {
@@ -57,7 +66,7 @@ export function distributeIntoGroups(entries, targetGroupSize = 4) {
   return groups;
 }
 
-export function createPlayoffBracket(qualifiers) {
+export function createPlayoffBracket(qualifiers: Qualifier[]): Playoff | null {
   if (qualifiers.length < 2) return null;
 
   const size = nextPowerOfTwo(qualifiers.length);
@@ -70,7 +79,7 @@ export function createPlayoffBracket(qualifiers) {
     rounds.push({
       id: `P${roundIndex + 1}`,
       name: roundIndex === roundCount - 1 ? "Final" : roundName(roundCount, roundIndex),
-      matches: Array.from({ length: matchCount }, (_, matchIndex) => ({
+      matches: Array.from({ length: matchCount }, (_, matchIndex): Match => ({
         id: `P${roundIndex + 1}-M${matchIndex + 1}`,
         round: roundIndex + 1,
         order: matchIndex + 1,
@@ -87,7 +96,7 @@ export function createPlayoffBracket(qualifiers) {
   return { size, rounds, createdAt: new Date().toISOString() };
 }
 
-export function advancePlayoffWinner(playoff, matchId, winnerId) {
+export function advancePlayoffWinner(playoff: Playoff, matchId: string, winnerId: string): Playoff {
   const rounds = playoff.rounds.map((round) => ({
     ...round,
     matches: round.matches.map((match) => ({ ...match }))
@@ -99,7 +108,7 @@ export function advancePlayoffWinner(playoff, matchId, winnerId) {
   const matchIndex = rounds[roundIndex].matches.findIndex((match) => match.id === matchId);
   const match = rounds[roundIndex].matches[matchIndex];
   match.winnerId = winnerId;
-  match.status = winnerId ? match.status === "pending" ? "played" : match.status : "pending";
+  match.status = winnerId ? (match.status === "pending" ? "played" : match.status) : "pending";
 
   const nextRound = rounds[roundIndex + 1];
   if (nextRound) {
@@ -121,7 +130,7 @@ export function advancePlayoffWinner(playoff, matchId, winnerId) {
   return { ...playoff, rounds };
 }
 
-function autoAdvanceByes(rounds) {
+function autoAdvanceByes(rounds: Playoff["rounds"]) {
   rounds.forEach((round, roundIndex) => {
     round.matches.forEach((match, matchIndex) => {
       const onlyA = match.aId && !match.bId;
@@ -147,9 +156,9 @@ function autoAdvanceByes(rounds) {
   });
 }
 
-function seedPlayoffSlots(qualifiers, size) {
+function seedPlayoffSlots(qualifiers: Qualifier[], size: number) {
   const ordered = [...qualifiers].sort((a, b) => a.rank - b.rank);
-  const slots = Array(size).fill(null);
+  const slots = Array<string | null>(size).fill(null);
 
   ordered.forEach((qualifier, index) => {
     const slotIndex = index % 2 === 0 ? index / 2 : size - 1 - Math.floor(index / 2);
@@ -159,11 +168,11 @@ function seedPlayoffSlots(qualifiers, size) {
   return slots;
 }
 
-function nextPowerOfTwo(value) {
+function nextPowerOfTwo(value: number) {
   return 2 ** Math.ceil(Math.log2(value));
 }
 
-function roundName(roundCount, roundIndex) {
+function roundName(roundCount: number, roundIndex: number) {
   const remaining = roundCount - roundIndex;
   if (remaining === 2) return "Semifinales";
   if (remaining === 3) return "Cuartos";

@@ -1,12 +1,25 @@
 {
   "name": "torneos-damas",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "description": "Gestor local de torneos femeninos de tenis con categorias, zonas y playoffs.",
   "type": "module",
   "scripts": {
-    "dev": "node scripts/dev-server.js",
-    "check": "node --check src/main.js && node --check src/domain/tournament.js && node --check src/domain/scheduling.js && node --check src/domain/standings.js && node --check src/storage/localStore.js"
+    "dev": "vite --host 0.0.0.0",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview --host 0.0.0.0",
+    "check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.2",
+    "@types/react-dom": "^19.0.2",
+    "@vitejs/plugin-react": "^4.3.4",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.7"
   },
   "keywords": [
     "tenis",

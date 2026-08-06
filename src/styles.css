@@ -129,6 +129,8 @@ h3 {
 }
 
 .sidebar {
+  position: sticky;
+  top: 0;
   display: grid;
   align-content: start;
   gap: 16px;
@@ -136,6 +138,8 @@ h3 {
   background: rgb(255 255 255 / 78%);
   padding: 22px;
   backdrop-filter: blur(12px);
+  min-height: 100vh;
+  z-index: 20;
 }
 
 .brand {
@@ -176,6 +180,29 @@ h3 {
   padding: 26px;
 }
 
+.menu-button,
+.menu-backdrop {
+  display: none;
+}
+
+.menu-button {
+  width: 44px;
+  min-width: 44px;
+  padding: 0;
+  align-self: flex-start;
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+
+.menu-button span {
+  display: block;
+  width: 18px;
+  height: 2px;
+  margin: 4px auto;
+  border-radius: 999px;
+  background: var(--ink);
+}
+
 .topbar,
 .section-title,
 .actions,
@@ -208,6 +235,34 @@ h3 {
   font-weight: 800;
 }
 
+.section-context {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.section-nav {
+  display: grid;
+  gap: 8px;
+}
+
+.section-nav button {
+  display: grid;
+  min-height: 54px;
+  justify-items: start;
+  padding: 8px 10px;
+  text-align: left;
+}
+
+.section-nav button span {
+  font-weight: 900;
+}
+
+.section-nav button small {
+  color: var(--muted);
+  font-size: 0.76rem;
+}
+
 .category-tabs {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -226,9 +281,8 @@ h3 {
   color: color-mix(in srgb, var(--category-color), black 28%);
 }
 
-.grid {
+.section-stage {
   display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
   gap: 16px;
 }
 
@@ -246,16 +300,11 @@ h3 {
   box-shadow: none;
 }
 
-.span-4 {
-  grid-column: span 4;
-}
-
-.span-6 {
-  grid-column: span 6;
-}
-
-.span-8 {
-  grid-column: span 8;
+.feature-panel {
+  display: grid;
+  gap: 16px;
+  width: 100%;
+  max-width: 1180px;
 }
 
 .eyebrow {
@@ -268,6 +317,7 @@ h3 {
 }
 
 .entry-form,
+.tournament-form,
 .entry-list,
 .zones,
 .table-wrap,
@@ -279,6 +329,14 @@ h3 {
 
 .entry-form {
   margin-top: 16px;
+}
+
+.tournament-form {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.tournament-form button {
+  align-self: end;
 }
 
 .form-row {
@@ -437,14 +495,30 @@ th {
   }
 
   .sidebar {
-    border-right: 0;
-    border-bottom: 1px solid var(--line);
+    position: fixed;
+    inset: 0 auto 0 0;
+    width: min(320px, 86vw);
+    transform: translateX(-104%);
+    transition: transform 180ms ease;
+    overflow-y: auto;
   }
 
-  .span-4,
-  .span-6,
-  .span-8 {
-    grid-column: 1 / -1;
+  .menu-open .sidebar {
+    transform: translateX(0);
+  }
+
+  .menu-open .menu-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    min-height: 0;
+    border-radius: 0;
+    background: rgb(29 32 39 / 42%);
+  }
+
+  .menu-button {
+    display: block;
   }
 }
 
@@ -458,6 +532,15 @@ th {
   .section-title {
     align-items: flex-start;
     flex-direction: column;
+  }
+
+  .topbar {
+    display: grid;
+    grid-template-columns: auto 1fr;
+  }
+
+  .status-strip {
+    grid-column: 1 / -1;
   }
 
   .status-strip {
@@ -476,5 +559,9 @@ th {
   .form-row {
     flex-direction: column;
     align-items: stretch;
+  }
+
+  .tournament-form {
+    grid-template-columns: 1fr;
   }
 }

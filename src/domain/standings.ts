@@ -1,8 +1,15 @@
-export function calculateStandings(groups, matches, entries) {
+import type { Entry, Group, Match, Qualifier, StandingGroup, StandingRow } from "./types";
+
+interface ParsedSet {
+  aGames: number;
+  bGames: number;
+}
+
+export function calculateStandings(groups: Group[], matches: Match[], entries: Entry[]): StandingGroup[] {
   const entryById = new Map(entries.map((entry) => [entry.id, entry]));
 
   return groups.map((group) => {
-    const rows = group.entryIds.map((entryId) => ({
+    const rows: StandingRow[] = group.entryIds.map((entryId) => ({
       entryId,
       name: formatEntryName(entryById.get(entryId)),
       played: 0,
@@ -22,8 +29,8 @@ export function calculateStandings(groups, matches, entries) {
     groupMatches.forEach((match) => {
       if (!match.winnerId || match.status === "pending") return;
 
-      const a = rowByEntry.get(match.aId);
-      const b = rowByEntry.get(match.bId);
+      const a = rowByEntry.get(match.aId || "");
+      const b = rowByEntry.get(match.bId || "");
       if (!a || !b) return;
 
       a.played += 1;
@@ -31,6 +38,8 @@ export function calculateStandings(groups, matches, entries) {
 
       const winner = rowByEntry.get(match.winnerId);
       const loser = match.winnerId === match.aId ? b : a;
+      if (!winner) return;
+
       winner.wins += 1;
       loser.losses += 1;
 
@@ -65,8 +74,8 @@ export function calculateStandings(groups, matches, entries) {
   });
 }
 
-export function getQualifiers(standings, qualifiersPerGroup) {
-  const qualifiers = [];
+export function getQualifiers(standings: StandingGroup[], qualifiersPerGroup: number): Qualifier[] {
+  const qualifiers: Omit<Qualifier, "rank">[] = [];
 
   standings.forEach((group) => {
     group.rows.slice(0, qualifiersPerGroup).forEach((row, index) => {
@@ -92,7 +101,7 @@ export function getQualifiers(standings, qualifiersPerGroup) {
   return qualifiers.map((qualifier, index) => ({ ...qualifier, rank: index + 1 }));
 }
 
-export function parseScore(score) {
+export function parseScore(score: string): ParsedSet[] | null {
   if (!score || score.trim().toUpperCase() === "BYE") return null;
 
   const sets = score
@@ -105,17 +114,17 @@ export function parseScore(score) {
     });
 
   if (sets.some((set) => set === null)) return null;
-  return sets;
+  return sets as ParsedSet[];
 }
 
-function applyAdministrativeScore(winner, loser) {
+function applyAdministrativeScore(winner: StandingRow, loser: StandingRow) {
   winner.setsFor += 2;
   loser.setsAgainst += 2;
   winner.gamesFor += 12;
   loser.gamesAgainst += 12;
 }
 
-function compareRows(a, b) {
+function compareRows(a: StandingRow, b: StandingRow) {
   const aSetDiff = a.setsFor - a.setsAgainst;
   const bSetDiff = b.setsFor - b.setsAgainst;
   const aGameDiff = a.gamesFor - a.gamesAgainst;
@@ -128,7 +137,7 @@ function compareRows(a, b) {
   return a.name.localeCompare(b.name);
 }
 
-function formatEntryName(entry) {
+function formatEntryName(entry?: Entry) {
   if (!entry) return "Sin nombre";
   return entry.playerTwo ? `${entry.playerOne} / ${entry.playerTwo}` : entry.playerOne;
 }

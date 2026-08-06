@@ -1,15 +1,26 @@
-import { CATEGORIES } from "./constants.js";
-import { createPlayoffBracket, createRoundRobin, distributeIntoGroups } from "./scheduling.js";
-import { calculateStandings, getQualifiers } from "./standings.js";
+import { CATEGORIES } from "./constants";
+import { createPlayoffBracket, createRoundRobin, distributeIntoGroups } from "./scheduling";
+import { calculateStandings, getQualifiers } from "./standings";
+import type {
+  AppState,
+  CategoryId,
+  CategoryState,
+  EntryPayload,
+  MatchPatch,
+  Modality,
+  Playoff,
+  Tournament,
+  TournamentPayload
+} from "./types";
 
-export function createEmptyState() {
+export function createEmptyState(): AppState {
   return {
     activeTournamentId: null,
     tournaments: []
   };
 }
 
-export function createTournament({ name, venue, startsAt, modality }) {
+export function createTournament({ name, venue, startsAt, modality }: TournamentPayload): Tournament {
   const now = new Date().toISOString();
 
   return {
@@ -35,11 +46,11 @@ export function createTournament({ name, venue, startsAt, modality }) {
           }
         }
       ])
-    )
+    ) as Record<CategoryId, CategoryState>
   };
 }
 
-export function addEntry(tournament, categoryId, payload) {
+export function addEntry(tournament: Tournament, categoryId: CategoryId, payload: EntryPayload): Tournament {
   const category = getCategory(tournament, categoryId);
   const entry = {
     id: createId(),
@@ -56,7 +67,7 @@ export function addEntry(tournament, categoryId, payload) {
   });
 }
 
-export function removeEntry(tournament, categoryId, entryId) {
+export function removeEntry(tournament: Tournament, categoryId: CategoryId, entryId: string): Tournament {
   const category = getCategory(tournament, categoryId);
   return updateCategory(tournament, categoryId, {
     ...category,
@@ -67,7 +78,11 @@ export function removeEntry(tournament, categoryId, entryId) {
   });
 }
 
-export function updateCategoryConfig(tournament, categoryId, configPatch) {
+export function updateCategoryConfig(
+  tournament: Tournament,
+  categoryId: CategoryId,
+  configPatch: Partial<CategoryState["config"]>
+): Tournament {
   const category = getCategory(tournament, categoryId);
   return updateCategory(tournament, categoryId, {
     ...category,
@@ -75,21 +90,28 @@ export function updateCategoryConfig(tournament, categoryId, configPatch) {
   });
 }
 
-export function buildGroups(tournament, categoryId) {
+export function setActiveCategory(tournament: Tournament, categoryId: CategoryId): Tournament {
+  return {
+    ...tournament,
+    activeCategoryId: categoryId
+  };
+}
+
+export function buildGroups(tournament: Tournament, categoryId: CategoryId): Tournament {
   const category = getCategory(tournament, categoryId);
   const groups = distributeIntoGroups(category.entries, category.config.targetGroupSize);
   const matches = groups.flatMap((group) =>
     createRoundRobin(group.entryIds).flatMap((round) =>
       round.map((match) => ({
         id: createId(),
-        stage: "groups",
+        stage: "groups" as const,
         groupId: group.id,
         round: match.round,
         order: match.order,
         aId: match.aId,
         bId: match.bId,
         score: "",
-        status: "pending",
+        status: "pending" as const,
         winnerId: null
       }))
     )
@@ -103,7 +125,12 @@ export function buildGroups(tournament, categoryId) {
   });
 }
 
-export function updateGroupMatch(tournament, categoryId, matchId, patch) {
+export function updateGroupMatch(
+  tournament: Tournament,
+  categoryId: CategoryId,
+  matchId: string,
+  patch: MatchPatch
+): Tournament {
   const category = getCategory(tournament, categoryId);
   return updateCategory(tournament, categoryId, {
     ...category,
@@ -113,7 +140,7 @@ export function updateGroupMatch(tournament, categoryId, matchId, patch) {
   });
 }
 
-export function generatePlayoff(tournament, categoryId) {
+export function generatePlayoff(tournament: Tournament, categoryId: CategoryId): Tournament {
   const category = getCategory(tournament, categoryId);
   const standings = calculateStandings(category.groups, category.matches, category.entries);
   const qualifiers = getQualifiers(standings, category.config.qualifiersPerGroup);
@@ -125,7 +152,13 @@ export function generatePlayoff(tournament, categoryId) {
   });
 }
 
-export function updatePlayoffMatch(tournament, categoryId, matchId, patch, advanceWinner) {
+export function updatePlayoffMatch(
+  tournament: Tournament,
+  categoryId: CategoryId,
+  matchId: string,
+  patch: MatchPatch,
+  advanceWinner: (playoff: Playoff, matchId: string, winnerId: string) => Playoff
+): Tournament {
   const category = getCategory(tournament, categoryId);
   if (!category.playoff) return tournament;
 
@@ -146,11 +179,11 @@ export function updatePlayoffMatch(tournament, categoryId, matchId, patch, advan
   });
 }
 
-export function getActiveTournament(state) {
+export function getActiveTournament(state: AppState): Tournament | null {
   return state.tournaments.find((tournament) => tournament.id === state.activeTournamentId) || null;
 }
 
-export function upsertTournament(state, tournament) {
+export function upsertTournament(state: AppState, tournament: Tournament): AppState {
   const exists = state.tournaments.some((item) => item.id === tournament.id);
   const updatedTournament = { ...tournament, updatedAt: new Date().toISOString() };
 
@@ -163,7 +196,7 @@ export function upsertTournament(state, tournament) {
   };
 }
 
-export function createDemoTournament() {
+export function createDemoTournament(): Tournament {
   let tournament = createTournament({
     name: "Torneo",
     venue: "FSLT",
@@ -195,7 +228,16 @@ export function createDemoTournament() {
   return buildGroups(tournament, "B");
 }
 
-function normalizeMatchPatch(patch) {
+export function createNewTournament(): Tournament {
+  return createTournament({
+    name: "Nuevo torneo",
+    venue: "San Luis",
+    startsAt: todayInputValue(),
+    modality: "doubles" as Modality
+  });
+}
+
+function normalizeMatchPatch(patch: MatchPatch): MatchPatch {
   const status = patch.status === "pending" && patch.winnerId ? "played" : patch.status || "pending";
   const winnerId = status === "pending" ? null : patch.winnerId || null;
   return {
@@ -205,7 +247,7 @@ function normalizeMatchPatch(patch) {
   };
 }
 
-function updateCategory(tournament, categoryId, category) {
+function updateCategory(tournament: Tournament, categoryId: CategoryId, category: CategoryState): Tournament {
   return {
     ...tournament,
     categories: {
@@ -215,7 +257,7 @@ function updateCategory(tournament, categoryId, category) {
   };
 }
 
-function getCategory(tournament, categoryId) {
+function getCategory(tournament: Tournament, categoryId: CategoryId): CategoryState {
   return tournament.categories[categoryId];
 }
 

@@ -2,6 +2,12 @@
 
 Todas las versiones importantes del proyecto se documentan en este archivo.
 
+## [0.2.1] - 2026-08-05
+
+- Mejora visual de la navegacion lateral con iconos por seccion.
+- Boton hamburguesa mobile mas limpio.
+- Documentacion del caso GitHub Pages en blanco cuando se publica la raiz del repo en vez del build.
+
 ## [0.2.0] - 2026-08-05
 
 - Migracion de la app a React, TypeScript y Vite.

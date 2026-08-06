@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
 import { CategoryTabs } from "../components/CategoryTabs";
+import { AppIcon } from "../components/AppIcon";
 import { Sidebar } from "../components/Sidebar";
 import { CATEGORIES } from "../domain/constants";
 import { advancePlayoffWinner } from "../domain/scheduling";
@@ -150,9 +151,7 @@ export function App() {
             type="button"
             onClick={() => setIsMenuOpen(true)}
           >
-            <span />
-            <span />
-            <span />
+            <AppIcon name="menu" />
           </button>
 
           <div>

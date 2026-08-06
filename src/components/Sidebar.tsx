@@ -1,6 +1,7 @@
 import logoUrl from "../../assets/comision-femenina-fslt.webp";
 import type { Tournament } from "../domain/types";
 import { NAV_ITEMS, type SectionId } from "../app/navigation";
+import { AppIcon } from "./AppIcon";
 
 interface SidebarProps {
   activeSectionId: SectionId;
@@ -33,13 +34,18 @@ export function Sidebar({
         <span className="eyebrow">Menu</span>
         {NAV_ITEMS.map((item) => (
           <button
-            className={`ghost ${item.id === activeSectionId ? "active" : ""}`}
+            className={`nav-item ${item.id === activeSectionId ? "active" : ""}`}
             key={item.id}
             type="button"
             onClick={() => onSelectSection(item.id)}
           >
-            <span>{item.label}</span>
-            <small>{item.eyebrow}</small>
+            <span className="nav-icon">
+              <AppIcon name={item.icon} />
+            </span>
+            <span className="nav-copy">
+              <span>{item.label}</span>
+              <small>{item.eyebrow}</small>
+            </span>
           </button>
         ))}
       </nav>
@@ -58,8 +64,9 @@ export function Sidebar({
             </button>
           ))}
         </div>
-        <button className="secondary" type="button" onClick={onCreateTournament}>
-          Nuevo torneo
+        <button className="secondary action-with-icon" type="button" onClick={onCreateTournament}>
+          <AppIcon name="plus" />
+          <span>Nuevo torneo</span>
         </button>
       </div>
     </aside>

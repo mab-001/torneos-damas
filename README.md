@@ -110,6 +110,8 @@ URL esperada:
 https://mab-001.github.io/torneos-damas/
 ```
 
+Si la pagina queda en blanco y al inspeccionar el HTML aparece `src/main.tsx`, GitHub Pages esta publicando la raiz del repo. En ese caso volver a `Settings` -> `Pages` y cambiar `Source` a `GitHub Actions`.
+
 ## Estructura
 
 ```text

@@ -96,7 +96,7 @@ export function createPlayoffBracket(qualifiers: Qualifier[]): Playoff | null {
   return { size, rounds, createdAt: new Date().toISOString() };
 }
 
-export function advancePlayoffWinner(playoff: Playoff, matchId: string, winnerId: string): Playoff {
+export function advancePlayoffWinner(playoff: Playoff, matchId: string, winnerId: string | null): Playoff {
   const rounds = playoff.rounds.map((round) => ({
     ...round,
     matches: round.matches.map((match) => ({ ...match }))
@@ -124,10 +124,23 @@ export function advancePlayoffWinner(playoff: Playoff, matchId: string, winnerId
     nextMatch.winnerId = null;
     nextMatch.status = "pending";
     nextMatch.score = "";
+    clearRoundsAfter(rounds, roundIndex + 1);
     autoAdvanceByes(rounds);
   }
 
   return { ...playoff, rounds };
+}
+
+function clearRoundsAfter(rounds: Playoff["rounds"], roundIndex: number) {
+  rounds.slice(roundIndex + 1).forEach((round) => {
+    round.matches.forEach((match) => {
+      match.aId = null;
+      match.bId = null;
+      match.winnerId = null;
+      match.status = "pending";
+      match.score = "";
+    });
+  });
 }
 
 function autoAdvanceByes(rounds: Playoff["rounds"]) {
@@ -159,13 +172,26 @@ function autoAdvanceByes(rounds: Playoff["rounds"]) {
 function seedPlayoffSlots(qualifiers: Qualifier[], size: number) {
   const ordered = [...qualifiers].sort((a, b) => a.rank - b.rank);
   const slots = Array<string | null>(size).fill(null);
+  const order = seedOrder(size);
 
-  ordered.forEach((qualifier, index) => {
-    const slotIndex = index % 2 === 0 ? index / 2 : size - 1 - Math.floor(index / 2);
+  ordered.forEach((qualifier) => {
+    const slotIndex = order.indexOf(qualifier.rank);
+    if (slotIndex === -1) return;
     slots[slotIndex] = qualifier.entryId;
   });
 
   return slots;
+}
+
+function seedOrder(size: number) {
+  let seeds = [1, 2];
+
+  while (seeds.length < size) {
+    const nextSize = seeds.length * 2;
+    seeds = seeds.flatMap((seed) => [seed, nextSize + 1 - seed]);
+  }
+
+  return seeds;
 }
 
 function nextPowerOfTwo(value: number) {

@@ -575,6 +575,47 @@ h3 {
   gap: 10px;
 }
 
+.qualifier-preview {
+  display: grid;
+  gap: 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: rgb(255 255 255 / 72%);
+  padding: 12px;
+}
+
+.qualifier-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 8px;
+}
+
+.qualifier-card {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  padding: 10px;
+}
+
+.qualifier-card strong,
+.qualifier-card span,
+.champion-strip strong,
+.playoff-seeds span {
+  overflow-wrap: anywhere;
+}
+
+.qualifier-card span:not(.rank-badge),
+.playoff-seeds,
+.champion-strip .eyebrow {
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 750;
+}
+
 .match-filters {
   display: grid;
   grid-template-columns: repeat(2, minmax(180px, 260px));
@@ -710,13 +751,65 @@ th {
   margin-top: 14px;
 }
 
+.playoff-board {
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  margin-top: 0;
+}
+
 .bracket-round {
   display: grid;
   gap: 10px;
 }
 
-.bracket .match {
+.round-heading,
+.champion-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.champion-strip {
+  border: 1px solid rgb(47 111 115 / 24%);
+  border-radius: 8px;
+  background: rgb(47 111 115 / 8%);
+  padding: 12px;
+}
+
+.champion-strip strong {
+  display: block;
+  margin-top: 3px;
+  color: var(--teal);
+  font-size: 1.02rem;
+}
+
+.playoff-match-card {
+  display: grid;
+  gap: 8px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: rgb(255 255 255 / 72%);
+  padding: 8px;
+}
+
+.playoff-seeds {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.playoff-seeds span {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  padding: 7px 8px;
+}
+
+.playoff-match-card .match {
   grid-template-columns: 1fr;
+  border: 0;
+  padding: 0;
+  background: transparent;
 }
 
 .saved-list {
@@ -798,6 +891,14 @@ th {
 
   .standings-head {
     align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .round-heading,
+  .champion-strip,
+  .playoff-seeds {
+    align-items: stretch;
+    grid-template-columns: 1fr;
     flex-direction: column;
   }
 

@@ -24,7 +24,7 @@ La app esta pensada para una organizadora/admin: carga inscriptas o parejas, arm
 - Fixture todos contra todos dentro de cada zona.
 - Carga de resultados normales, WO y retiro con filtros por zona y estado.
 - Tabla por zona con puntos, partidos jugados, ganados, perdidos, sets, games, WO y diferencias.
-- Generacion inicial de playoff segun clasificadas por zona.
+- Generacion de playoff segun clasificadas por zona, con previsualizacion y seeds.
 
 ## Reglas actuales
 
@@ -33,6 +33,8 @@ La app esta pensada para una organizadora/admin: carga inscriptas o parejas, arm
 - El WO suma como victoria administrativa por `6-0 6-0`.
 - Las zonas se distribuyen con formato serpentina, priorizando seeds cuando existen.
 - El playoff se arma con las mejores de cada zona segun la cantidad configurada en "Clasifican".
+- La llave de playoff ordena las clasificadas por ranking para cruces naturales: 1 vs ultima, 2 vs penultima, y asi sucesivamente.
+- Si se cambia un resultado de playoff, las rondas posteriores afectadas se reinician para evitar ganadoras desactualizadas.
 
 Estas reglas son editables a medida que se defina el reglamento oficial.
 

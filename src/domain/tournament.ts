@@ -212,7 +212,7 @@ export function updatePlayoffMatch(
   categoryId: CategoryId,
   matchId: string,
   patch: MatchPatch,
-  advanceWinner: (playoff: Playoff, matchId: string, winnerId: string) => Playoff
+  advanceWinner: (playoff: Playoff, matchId: string, winnerId: string | null) => Playoff
 ): Tournament {
   const category = getCategory(tournament, categoryId);
   if (!category.playoff) return tournament;
@@ -227,7 +227,7 @@ export function updatePlayoffMatch(
     }))
   };
 
-  const finalPlayoff = patch.winnerId ? advanceWinner(playoff, matchId, patch.winnerId) : playoff;
+  const finalPlayoff = advanceWinner(playoff, matchId, patch.winnerId);
   return updateCategory(tournament, categoryId, {
     ...category,
     playoff: finalPlayoff

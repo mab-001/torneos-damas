@@ -2,6 +2,15 @@
 
 Todas las versiones importantes del proyecto se documentan en este archivo.
 
+## [0.3.0] - 2026-08-06
+
+- Previsualizacion de clasificadas antes de generar playoff.
+- Aviso cuando todavia quedan partidos de zona pendientes.
+- Llave de playoff mas clara, con seeds y datos de clasificacion.
+- Orden de siembra corregido para cruces naturales, por ejemplo 1 vs 4 y 2 vs 3.
+- Limpieza automatica de rondas posteriores cuando se cambia un resultado previo.
+- Resumen de campeona y finalista cuando se completa la final.
+
 ## [0.2.9] - 2026-08-06
 
 - Tabla de posiciones mas completa por zona.

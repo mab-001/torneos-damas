@@ -235,6 +235,7 @@ export function App() {
               category={activeCategory}
               onGeneratePlayoff={handleGeneratePlayoff}
               onSaveMatch={handlePlayoffMatchSave}
+              standings={standings}
             />
           )}
         </section>

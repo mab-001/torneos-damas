@@ -88,6 +88,7 @@ export interface MatchPatch {
 export interface StandingRow {
   entryId: string;
   name: string;
+  points: number;
   played: number;
   wins: number;
   losses: number;
@@ -107,6 +108,7 @@ export interface Qualifier {
   entryId: string;
   groupId: string;
   groupPosition: number;
+  points: number;
   wins: number;
   setDiff: number;
   gameDiff: number;

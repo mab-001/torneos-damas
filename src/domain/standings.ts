@@ -12,6 +12,7 @@ export function calculateStandings(groups: Group[], matches: Match[], entries: E
     const rows: StandingRow[] = group.entryIds.map((entryId) => ({
       entryId,
       name: formatEntryName(entryById.get(entryId)),
+      points: 0,
       played: 0,
       wins: 0,
       losses: 0,
@@ -42,6 +43,8 @@ export function calculateStandings(groups: Group[], matches: Match[], entries: E
 
       winner.wins += 1;
       loser.losses += 1;
+      winner.points += 2;
+      loser.points += match.status === "wo" ? 0 : 1;
 
       if (match.status === "wo") {
         applyAdministrativeScore(winner, loser);
@@ -83,6 +86,7 @@ export function getQualifiers(standings: StandingGroup[], qualifiersPerGroup: nu
         entryId: row.entryId,
         groupId: group.id,
         groupPosition: index + 1,
+        points: row.points,
         wins: row.wins,
         setDiff: row.setsFor - row.setsAgainst,
         gameDiff: row.gamesFor - row.gamesAgainst
@@ -92,6 +96,7 @@ export function getQualifiers(standings: StandingGroup[], qualifiersPerGroup: nu
 
   qualifiers.sort((a, b) => {
     if (a.groupPosition !== b.groupPosition) return a.groupPosition - b.groupPosition;
+    if (b.points !== a.points) return b.points - a.points;
     if (b.wins !== a.wins) return b.wins - a.wins;
     if (b.setDiff !== a.setDiff) return b.setDiff - a.setDiff;
     if (b.gameDiff !== a.gameDiff) return b.gameDiff - a.gameDiff;
@@ -108,7 +113,8 @@ export function parseScore(score: string): ParsedSet[] | null {
     .trim()
     .split(/\s+/)
     .map((set) => {
-      const [aGames, bGames] = set.split("-").map((value) => Number(value));
+      const cleanSet = set.replace(/\([^)]*\)/g, "");
+      const [aGames, bGames] = cleanSet.split("-").map((value) => Number(value));
       if (!Number.isFinite(aGames) || !Number.isFinite(bGames)) return null;
       return { aGames, bGames };
     });
@@ -130,6 +136,7 @@ function compareRows(a: StandingRow, b: StandingRow) {
   const aGameDiff = a.gamesFor - a.gamesAgainst;
   const bGameDiff = b.gamesFor - b.gamesAgainst;
 
+  if (b.points !== a.points) return b.points - a.points;
   if (b.wins !== a.wins) return b.wins - a.wins;
   if (bSetDiff !== aSetDiff) return bSetDiff - aSetDiff;
   if (bGameDiff !== aGameDiff) return bGameDiff - aGameDiff;

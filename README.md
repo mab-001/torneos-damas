@@ -23,12 +23,13 @@ La app esta pensada para una organizadora/admin: carga inscriptas o parejas, arm
 - Edicion del nombre de cada zona.
 - Fixture todos contra todos dentro de cada zona.
 - Carga de resultados normales, WO y retiro con filtros por zona y estado.
-- Tabla por zona con partidos jugados, ganados, perdidos, diferencia de sets y games.
+- Tabla por zona con puntos, partidos jugados, ganados, perdidos, sets, games, WO y diferencias.
 - Generacion inicial de playoff segun clasificadas por zona.
 
 ## Reglas actuales
 
-- El desempate se ordena por partidos ganados, diferencia de sets, diferencia de games y games a favor.
+- El desempate se ordena por puntos, partidos ganados, diferencia de sets, diferencia de games y games a favor.
+- La victoria suma 2 puntos, la derrota jugada suma 1 punto y la derrota por WO suma 0 puntos.
 - El WO suma como victoria administrativa por `6-0 6-0`.
 - Las zonas se distribuyen con formato serpentina, priorizando seeds cuando existen.
 - El playoff se arma con las mejores de cada zona segun la cantidad configurada en "Clasifican".

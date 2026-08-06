@@ -563,6 +563,18 @@ h3 {
   gap: 8px;
 }
 
+.standings-rule {
+  color: var(--muted);
+  font-size: 0.86rem;
+}
+
+.standings-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
 .match-filters {
   display: grid;
   grid-template-columns: repeat(2, minmax(180px, 260px));
@@ -648,6 +660,14 @@ table {
   background: var(--surface);
 }
 
+.standings-table {
+  overflow-x: auto;
+}
+
+.standings-table table {
+  min-width: 780px;
+}
+
 th,
 td {
   border-bottom: 1px solid var(--line);
@@ -660,6 +680,28 @@ th {
   color: var(--muted);
   font-size: 0.74rem;
   text-transform: uppercase;
+}
+
+.qualified-row {
+  background: rgb(47 111 115 / 6%);
+}
+
+.rank-badge {
+  display: inline-grid;
+  min-width: 28px;
+  min-height: 28px;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--muted);
+  font-weight: 900;
+}
+
+.rank-badge.qualified {
+  border-color: rgb(47 111 115 / 32%);
+  background: rgb(47 111 115 / 12%);
+  color: var(--teal);
 }
 
 .bracket {
@@ -752,6 +794,11 @@ th {
 
   .match-summary {
     justify-content: flex-start;
+  }
+
+  .standings-head {
+    align-items: flex-start;
+    flex-direction: column;
   }
 
   .zone-heading,

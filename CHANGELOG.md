@@ -2,6 +2,14 @@
 
 Todas las versiones importantes del proyecto se documentan en este archivo.
 
+## [0.2.9] - 2026-08-06
+
+- Tabla de posiciones mas completa por zona.
+- Puntos, sets, games, WO y diferencias visibles en el ranking.
+- Clasificadas resaltadas segun la cantidad configurada por zona.
+- Resumen de resultados cargados y pendientes.
+- Criterio de desempate documentado en pantalla y README.
+
 ## [0.2.8] - 2026-08-06
 
 - Filtros de partidos por zona y estado.

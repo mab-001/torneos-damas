@@ -58,6 +58,8 @@ export function App() {
     );
   }
 
+  const activeTournament = tournament;
+  const activeCategory = category;
   const activeNavItem = NAV_ITEMS.find((item) => item.id === activeSectionId) || NAV_ITEMS[0];
 
   function commitTournament(nextTournament: Tournament) {
@@ -81,44 +83,44 @@ export function App() {
   }
 
   function saveTournament(payload: TournamentPayload) {
-    commitTournament({ ...tournament, ...payload });
+    commitTournament({ ...activeTournament, ...payload });
   }
 
   function selectCategory(categoryId: CategoryId) {
-    commitTournament(setActiveCategory(tournament, categoryId));
+    commitTournament(setActiveCategory(activeTournament, categoryId));
   }
 
   function handleAddEntry(payload: EntryPayload) {
-    commitTournament(addEntry(tournament, tournament.activeCategoryId, payload));
+    commitTournament(addEntry(activeTournament, activeTournament.activeCategoryId, payload));
   }
 
   function handleRemoveEntry(entryId: string) {
-    commitTournament(removeEntry(tournament, tournament.activeCategoryId, entryId));
+    commitTournament(removeEntry(activeTournament, activeTournament.activeCategoryId, entryId));
   }
 
   function handleBuildGroups() {
-    commitTournament(buildGroups(tournament, tournament.activeCategoryId));
+    commitTournament(buildGroups(activeTournament, activeTournament.activeCategoryId));
   }
 
   function handleGroupConfigChange(targetGroupSize: number) {
-    commitTournament(updateCategoryConfig(tournament, tournament.activeCategoryId, { targetGroupSize }));
+    commitTournament(updateCategoryConfig(activeTournament, activeTournament.activeCategoryId, { targetGroupSize }));
   }
 
   function handleQualifiersChange(qualifiersPerGroup: number) {
-    commitTournament(updateCategoryConfig(tournament, tournament.activeCategoryId, { qualifiersPerGroup }));
+    commitTournament(updateCategoryConfig(activeTournament, activeTournament.activeCategoryId, { qualifiersPerGroup }));
   }
 
   function handleGroupMatchSave(matchId: string, patch: MatchPatch) {
-    commitTournament(updateGroupMatch(tournament, tournament.activeCategoryId, matchId, patch));
+    commitTournament(updateGroupMatch(activeTournament, activeTournament.activeCategoryId, matchId, patch));
   }
 
   function handleGeneratePlayoff() {
-    commitTournament(generatePlayoff(tournament, tournament.activeCategoryId));
+    commitTournament(generatePlayoff(activeTournament, activeTournament.activeCategoryId));
   }
 
   function handlePlayoffMatchSave(matchId: string, patch: MatchPatch) {
     commitTournament(
-      updatePlayoffMatch(tournament, tournament.activeCategoryId, matchId, patch, advancePlayoffWinner)
+      updatePlayoffMatch(activeTournament, activeTournament.activeCategoryId, matchId, patch, advancePlayoffWinner)
     );
   }
 
@@ -133,7 +135,7 @@ export function App() {
 
       <Sidebar
         activeSectionId={activeSectionId}
-        activeTournamentId={tournament.id}
+        activeTournamentId={activeTournament.id}
         onCreateTournament={() => commitTournament(createNewTournament())}
         onSelectSection={selectSection}
         onSelectTournament={selectTournament}
@@ -155,56 +157,56 @@ export function App() {
 
           <div>
             <span className="eyebrow">
-              {formatDate(tournament.startsAt)} - {tournament.venue}
+              {formatDate(activeTournament.startsAt)} - {activeTournament.venue}
             </span>
-            <h1>{tournament.name}</h1>
+            <h1>{activeTournament.name}</h1>
             <p className="section-context">
               {activeNavItem.eyebrow} / {activeNavItem.label}
             </p>
           </div>
 
           <div className="status-strip">
-            <span>{tournament.modality === "doubles" ? "Dobles" : "Singles"}</span>
-            <span>{category.entries.length} inscriptas</span>
-            <span>{category.groups.length} zonas</span>
+            <span>{activeTournament.modality === "doubles" ? "Dobles" : "Singles"}</span>
+            <span>{activeCategory.entries.length} inscriptas</span>
+            <span>{activeCategory.groups.length} zonas</span>
           </div>
         </header>
 
-        <CategoryTabs activeCategoryId={tournament.activeCategoryId} onSelectCategory={selectCategory} />
+        <CategoryTabs activeCategoryId={activeTournament.activeCategoryId} onSelectCategory={selectCategory} />
 
         <section className="section-stage">
           {activeSectionId === "tournament" && (
-            <TournamentView onSave={saveTournament} tournament={tournament} />
+            <TournamentView onSave={saveTournament} tournament={activeTournament} />
           )}
           {activeSectionId === "entries" && (
             <EntriesView
-              category={category}
-              categoryMeta={CATEGORIES.find((item) => item.id === tournament.activeCategoryId) || CATEGORIES[0]}
-              modality={tournament.modality}
+              category={activeCategory}
+              categoryMeta={CATEGORIES.find((item) => item.id === activeTournament.activeCategoryId) || CATEGORIES[0]}
+              modality={activeTournament.modality}
               onAddEntry={handleAddEntry}
               onRemoveEntry={handleRemoveEntry}
             />
           )}
           {activeSectionId === "groups" && (
             <GroupsView
-              category={category}
+              category={activeCategory}
               onBuildGroups={handleBuildGroups}
               onTargetGroupSizeChange={handleGroupConfigChange}
             />
           )}
           {activeSectionId === "matches" && (
-            <MatchesView category={category} onSaveMatch={handleGroupMatchSave} />
+            <MatchesView category={activeCategory} onSaveMatch={handleGroupMatchSave} />
           )}
           {activeSectionId === "standings" && (
             <StandingsView
-              category={category}
+              category={activeCategory}
               onQualifiersChange={handleQualifiersChange}
               standings={standings}
             />
           )}
           {activeSectionId === "playoff" && (
             <PlayoffView
-              category={category}
+              category={activeCategory}
               onGeneratePlayoff={handleGeneratePlayoff}
               onSaveMatch={handlePlayoffMatchSave}
             />

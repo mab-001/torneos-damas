@@ -22,6 +22,20 @@ export function createEmptyState(): AppState {
 
 export function createTournament({ name, venue, startsAt, modality }: TournamentPayload): Tournament {
   const now = new Date().toISOString();
+  const categories = CATEGORIES.reduce<Record<CategoryId, CategoryState>>((state, category) => {
+    state[category.id] = {
+      entries: [],
+      groups: [],
+      matches: [],
+      playoff: null,
+      config: {
+        targetGroupSize: 4,
+        qualifiersPerGroup: 2
+      }
+    };
+
+    return state;
+  }, {} as Record<CategoryId, CategoryState>);
 
   return {
     id: createId(),
@@ -32,21 +46,7 @@ export function createTournament({ name, venue, startsAt, modality }: Tournament
     createdAt: now,
     updatedAt: now,
     activeCategoryId: "A",
-    categories: Object.fromEntries(
-      CATEGORIES.map((category) => [
-        category.id,
-        {
-          entries: [],
-          groups: [],
-          matches: [],
-          playoff: null,
-          config: {
-            targetGroupSize: 4,
-            qualifiersPerGroup: 2
-          }
-        }
-      ])
-    ) as Record<CategoryId, CategoryState>
+    categories
   };
 }
 

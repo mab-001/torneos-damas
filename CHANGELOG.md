@@ -2,12 +2,13 @@
 
 Todas las versiones importantes del proyecto se documentan en este archivo.
 
-## [0.2.0] - En desarrollo
+## [0.2.0] - 2026-08-05
 
 - Migracion de la app a React, TypeScript y Vite.
 - Separacion de UI en componentes y vistas por seccion.
 - Navegacion por secciones con menu mobile.
 - Workflow de GitHub Actions para publicar el build de Vite en GitHub Pages.
+- Lockfile de npm para instalaciones reproducibles.
 
 ## [0.1.0] - 2026-08-05
 

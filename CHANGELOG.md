@@ -2,6 +2,10 @@
 
 Todas las versiones importantes del proyecto se documentan en este archivo.
 
+## [0.2.7] - 2026-08-05
+
+- Alineacion del contador de inscriptas en el encabezado de cada zona.
+
 ## [0.2.6] - 2026-08-05
 
 - Ajuste responsive del encabezado de zona para evitar inputs demasiado altos en mobile.

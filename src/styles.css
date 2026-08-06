@@ -534,6 +534,13 @@ h3 {
   flex: 1 1 260px;
 }
 
+.zone-heading .badge {
+  align-self: end;
+  display: inline-flex;
+  min-height: 40px;
+  align-items: center;
+}
+
 .zone-summary {
   flex-wrap: wrap;
 }
@@ -729,6 +736,7 @@ th {
 
   .zone-heading .badge {
     align-self: flex-start;
+    min-height: 0;
   }
 
   .zone-entry label {

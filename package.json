@@ -1,6 +1,6 @@
 {
   "name": "torneos-damas",
-  "version": "0.2.6",
+  "version": "0.2.7",
   "private": true,
   "description": "Gestor local de torneos femeninos de tenis con categorias, zonas y playoffs.",
   "type": "module",

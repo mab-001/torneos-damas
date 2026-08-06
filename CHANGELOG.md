@@ -2,6 +2,10 @@
 
 Todas las versiones importantes del proyecto se documentan en este archivo.
 
+## [0.2.6] - 2026-08-05
+
+- Ajuste responsive del encabezado de zona para evitar inputs demasiado altos en mobile.
+
 ## [0.2.5] - 2026-08-05
 
 - La configuracion de zonas ahora usa cantidad de zonas, no tamano de zona.

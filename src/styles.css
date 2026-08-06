@@ -722,6 +722,15 @@ th {
     flex-direction: column;
   }
 
+  .zone-heading label {
+    flex: 0 1 auto;
+    width: 100%;
+  }
+
+  .zone-heading .badge {
+    align-self: flex-start;
+  }
+
   .zone-entry label {
     width: 100%;
   }
